@@ -68,12 +68,9 @@ for csv_num in range(len(sbg_csv)):
 sbg_rtk_average = {}
 sbg_rtk_1sigma_variance = {}
 sbg_rtk_3sigma_variance = {}
-ev2_plot_lat = [[] for _ in ev2_csv]
-ev2_plot_lon = [[] for _ in ev2_csv]
-sbg_plot_lat = [[] for _ in sbg_csv]
-sbg_plot_lon = [[] for _ in sbg_csv]
-sbg_rtk_plot_lat = [[] for _ in sbg_rtk_csv]
-sbg_rtk_plot_lon = [[] for _ in sbg_rtk_csv]
+ev2_plot_head = [[] for _ in ev2_csv]
+sbg_plot_head = [[] for _ in sbg_csv]
+sbg_rtk_plot_head = [[] for _ in sbg_rtk_csv]
 for csv_num in range(len(sbg_rtk_csv)):
     sbg_rtk_average[csv_num] = {}
     sbg_rtk_1sigma_variance[csv_num] = {}
@@ -94,7 +91,7 @@ for csv_num in range(len(ev2_csv)):
         for row_data in data_list:
             try:
                 if float(row_data[ev2_signal_status]) in (49, 50):
-                    ev2_plot_lat[csv_num].append(float(row_data[heading_key]))
+                    ev2_plot_head[csv_num].append(float(row_data[heading_key]))
             except (KeyError, TypeError, ValueError):
                 continue
 
@@ -151,7 +148,7 @@ for csv_num in range(len(sbg_csv)):
         for row_data in data_list:
             try:
                 if float(row_data[sbg_signal_status]) not in (0, 1):
-                    sbg_plot_lat[csv_num].append(float(row_data[heading_key]))
+                    sbg_plot_head[csv_num].append(float(row_data[heading_key]))
             except (KeyError, TypeError, ValueError):
                 continue
 
@@ -222,7 +219,7 @@ for csv_num in range(len(sbg_rtk_csv)):
         for row_data in data_list:
             try:
                 if selected_rtk_status is not None and float(row_data[sbg_signal_status]) == selected_rtk_status:
-                    sbg_rtk_plot_lat[csv_num].append(float(row_data[heading_key]))
+                    sbg_rtk_plot_head[csv_num].append(float(row_data[heading_key]))
 
             except (KeyError, TypeError, ValueError):
                 continue
@@ -328,12 +325,9 @@ plot_count = min(len(ev2_csv), len(sbg_csv), len(sbg_rtk_csv))
 all_plot_lat = []
 all_plot_lon = []
 for csv_num in range(plot_count):
-    all_plot_lat.extend(ev2_plot_lat[csv_num])
-    all_plot_lat.extend(sbg_plot_lat[csv_num])
-    all_plot_lat.extend(sbg_rtk_plot_lat[csv_num])
-    all_plot_lon.extend(ev2_plot_lon[csv_num])
-    all_plot_lon.extend(sbg_plot_lon[csv_num])
-    all_plot_lon.extend(sbg_rtk_plot_lon[csv_num])
+    all_plot_lat.extend(ev2_plot_head[csv_num])
+    all_plot_lat.extend(sbg_plot_head[csv_num])
+    all_plot_lat.extend(sbg_rtk_plot_head[csv_num])
 
 if all_plot_lat and all_plot_lon:
     lat_min = min(all_plot_lat)
@@ -346,14 +340,14 @@ if all_plot_lat and all_plot_lon:
     lon_axis_range = (lon_min - lon_padding, lon_max + lon_padding)
 
 for csv_num in range(plot_count):
-    if csv_num not in ev2_valid_csv_nums or csv_num not in sbg_valid_csv_nums or not (ev2_plot_lat[csv_num] and sbg_plot_lat[csv_num] and sbg_rtk_plot_lat[csv_num]):
+    if csv_num not in ev2_valid_csv_nums or csv_num not in sbg_valid_csv_nums or not (ev2_plot_head[csv_num] and sbg_plot_head[csv_num] and sbg_rtk_plot_head[csv_num]):
         print(f"N{csv_num + 1}: グラフに必要な有効座標データがないためスキップします。")
         continue
 
     fig, ax = plt.subplots(figsize=(9, 7))
-    ax.scatter(sbg_rtk_plot_lat[csv_num], sbg_rtk_plot_lon[csv_num], label="SBG RTK", alpha=0.6, s=18)
-    ax.scatter(sbg_plot_lat[csv_num], sbg_plot_lon[csv_num], label="SBG single positioning", alpha=0.6, s=18)
-    ax.scatter(ev2_plot_lat[csv_num], ev2_plot_lon[csv_num], label="EV-1 single positioning", alpha=0.6, s=18)
+    ax.scatter(sbg_rtk_plot_head[csv_num], label="SBG RTK", alpha=0.6, s=18)
+    ax.scatter(sbg_plot_head[csv_num], label="SBG single positioning", alpha=0.6, s=18)
+    ax.scatter(ev2_plot_head[csv_num], label="EV-1 single positioning", alpha=0.6, s=18)
     ax.set_xlabel("Latitude", fontsize=18)
     ax.set_ylabel("Longitude", fontsize=18)
     ax.tick_params(axis="both", labelsize=16)
