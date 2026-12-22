@@ -13,9 +13,8 @@ sbg_signal_status = "position_type"
 with open("config/heading_evaluate_key.json", "r", encoding="utf-8") as data_jsonfile:
     data_jsondata = json.load(data_jsonfile)
 data = list(data_jsondata.values())
-lat_key = next((key for key in data if key.lower().startswith("lat")), None)
-lon_key = next((key for key in data if key.lower().startswith("lon")), None)
-if lat_key is None or lon_key is None:
+heading_key = next((key for key in data if key.lower().startswith("true_head")), None)
+if heading_key is None:
     raise ValueError("heading_evaluate_key.json must include latitude and longitude fields.")
 
 ### ev2及びSBGのcsvファイルを読み込む ###
@@ -95,8 +94,7 @@ for csv_num in range(len(ev2_csv)):
         for row_data in data_list:
             try:
                 if float(row_data[ev2_signal_status]) in (49, 50):
-                    ev2_plot_lat[csv_num].append(float(row_data[lat_key]))
-                    ev2_plot_lon[csv_num].append(float(row_data[lon_key]))
+                    ev2_plot_lat[csv_num].append(float(row_data[heading_key]))
             except (KeyError, TypeError, ValueError):
                 continue
 
@@ -153,8 +151,7 @@ for csv_num in range(len(sbg_csv)):
         for row_data in data_list:
             try:
                 if float(row_data[sbg_signal_status]) not in (0, 1):
-                    sbg_plot_lat[csv_num].append(float(row_data[lat_key]))
-                    sbg_plot_lon[csv_num].append(float(row_data[lon_key]))
+                    sbg_plot_lat[csv_num].append(float(row_data[heading_key]))
             except (KeyError, TypeError, ValueError):
                 continue
 
@@ -225,8 +222,7 @@ for csv_num in range(len(sbg_rtk_csv)):
         for row_data in data_list:
             try:
                 if selected_rtk_status is not None and float(row_data[sbg_signal_status]) == selected_rtk_status:
-                    sbg_rtk_plot_lat[csv_num].append(float(row_data[lat_key]))
-                    sbg_rtk_plot_lon[csv_num].append(float(row_data[lon_key]))
+                    sbg_rtk_plot_lat[csv_num].append(float(row_data[heading_key]))
             except (KeyError, TypeError, ValueError):
                 continue
 
