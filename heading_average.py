@@ -322,22 +322,17 @@ else:
 plot_count = min(len(ev2_csv), len(sbg_csv), len(sbg_rtk_csv))
 
 # 全測定回で同じ軸範囲を使い、目盛り間隔も統一する
-all_plot_lat = []
-all_plot_lon = []
+all_plot_head = []
 for csv_num in range(plot_count):
-    all_plot_lat.extend(ev2_plot_head[csv_num])
-    all_plot_lat.extend(sbg_plot_head[csv_num])
-    all_plot_lat.extend(sbg_rtk_plot_head[csv_num])
+    all_plot_head.extend(ev2_plot_head[csv_num])
+    all_plot_head.extend(sbg_plot_head[csv_num])
+    all_plot_head.extend(sbg_rtk_plot_head[csv_num])
 
-if all_plot_lat and all_plot_lon:
-    lat_min = min(all_plot_lat)
-    lat_max = max(all_plot_lat)
-    lon_min = min(all_plot_lon)
-    lon_max = max(all_plot_lon)
-    lat_padding = (lat_max - lat_min) * 0.2 or 0.000001
-    lon_padding = (lon_max - lon_min) * 0.2 or 0.000001
-    lat_axis_range = (lat_min - lat_padding, lat_max + lat_padding)
-    lon_axis_range = (lon_min - lon_padding, lon_max + lon_padding)
+if all_plot_head:
+    head_min = min(all_plot_head)
+    head_max = max(all_plot_head)
+    head_padding = (head_max - head_min) * 0.2 or 0.000001
+    head_axis_range = (head_min - head_padding, head_max + head_padding)
 
 for csv_num in range(plot_count):
     if csv_num not in ev2_valid_csv_nums or csv_num not in sbg_valid_csv_nums or not (ev2_plot_head[csv_num] and sbg_plot_head[csv_num] and sbg_rtk_plot_head[csv_num]):
@@ -352,8 +347,8 @@ for csv_num in range(plot_count):
     ax.set_ylabel("Longitude", fontsize=18)
     ax.tick_params(axis="both", labelsize=16)
     ax.ticklabel_format(axis="both", style="plain", useOffset=False)
-    ax.set_xlim(lat_axis_range)
-    ax.set_ylim(lon_axis_range)
+    ax.set_xlim(head_axis_range)
+    ax.set_ylim(head_axis_range)
     ax.xaxis.set_major_locator(MaxNLocator(nbins=6))
     ax.yaxis.set_major_locator(MaxNLocator(nbins=6))
     ax.set_title(f"GNSS comparison (N{csv_num + 1})", fontsize=20)
