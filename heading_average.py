@@ -223,6 +223,7 @@ for csv_num in range(len(sbg_rtk_csv)):
             try:
                 if selected_rtk_status is not None and float(row_data[sbg_signal_status]) == selected_rtk_status:
                     sbg_rtk_plot_lat[csv_num].append(float(row_data[heading_key]))
+
             except (KeyError, TypeError, ValueError):
                 continue
 
@@ -248,7 +249,7 @@ for csv_num in range(len(sbg_rtk_csv)):
             sbg_rtk_3sigma_variance[csv_num][key].append(3 * std1)
 
 ### 表の列 ###
-columns = ["ref_lat_average", "ref_lat_1σ", "ref_lat_3σ", "ref_lon_average", "ref_lon_1σ", "ref_lon_3σ", "lat_average", "lat_1σ", "lat_3σ", "lon_average", "lon_1σ", "lon_3σ", "get_satellite_num_ave", "get_satellite_num_max", "get_satellite_num_min"]
+columns = ["ref_head_ave", "ref_head_rms", "ref_head_1σ", "ref_head_3σ", "head_ave", "head_rms", "head_1σ", "head_3σ", "get_satellite_num_ave", "get_satellite_num_max", "get_satellite_num_min"]
 
 ### ev2の表作成 ###
 if len(ev2_csv) > 0:
